@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071f2d">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="在月夜灯市按住蓄力，松手发射弹珠，挑战亮灯通道。手机竖屏，打开即玩。">
+<meta name="robots" content="noindex,nofollow">
+<title>夜市弹珠台 · 高清试玩</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071f2d;color:#ffda89;touch-action:none;overscroll-behavior:none}
+html,body,canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(ellipse at 50% 28%,#245360,#0a2432 58%,#04141f);font:bold 18px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;display:grid;place-items:center}
+canvas{position:fixed;top:0;left:var(--play-left,0);width:var(--play-width,100%);height:var(--play-height,100%);touch-action:none;-webkit-tap-highlight-color:transparent}
+body>canvas:first-of-type{box-shadow:0 0 46px #0007,0 0 0 1px #ffe5a422}
+#splash{text-align:center;font-size:1.65rem;letter-spacing:.06em;text-shadow:0 2px #762512}
+#splash::before{content:"";display:block;width:42px;height:42px;box-shadow:0 0 26px #edb4644a,0 0 0 5px #0e3948,0 0 0 6px #ebbd71;border-radius:50%;margin:0 auto 22px;background:radial-gradient(circle at 36% 27%,#fff 5%,transparent 16%),radial-gradient(circle at 44% 40%,#7cecf2,#127098 45%,#051936 65%,#6cdeea 75%)}
+#notice,noscript{display:block;font-size:1rem;font-weight:500;color:#c5deda;text-shadow:none;margin:12px auto;max-width:85vw;line-height:1.6}
+#retry{border:0;background:linear-gradient(#ffe6a0,#ffb442);color:#5b290e;border-radius:14px;min-height:46px;padding:0 26px;box-shadow:0 4px #ad551d;font-family:inherit;font-size:1rem;font-weight:bold}
+</style>
+</head>
+<body>
+<main id="splash">夜市弹珠台
+  <span id="notice" role="status">正在点亮夜市…</span>
+  <button hidden type="button" id="retry">重新加载</button>
+  <noscript>请在浏览器中开启脚本后再试。</noscript>
+</main>
+<script>
+(() => {
+  const splash = document.getElementById("splash");
+  const message = document.getElementById("notice");
+  const retry = document.getElementById("retry");
+  retry.onclick = () => location.reload();
+  function hint(text) {
+    message.textContent = text;
+    retry.hidden = false;
+  }
+  const slow = setTimeout(() => hint("网络较慢，正在加载游戏资源…"), 8500);
+  window.addEventListener("error", function (event) {
+    if ((event.target && event.target.tagName === "SCRIPT") || event instanceof ErrorEvent) {
+      clearTimeout(slow);
+      if (splash.isConnected) hint("游戏加载失败，请检查网络后重试。");
+    }
+  }, true);
+  window.addEventListener("DOMContentLoaded", () => {
+    clearTimeout(slow);
+    if (document.querySelector("canvas")) splash.remove();
+    else if (splash.isConnected) hint("游戏加载失败，请检查网络后重试。");
+  }, { once: true });
+})();
+</script>
+<script defer src="./game.js?v=906dc148b8ba"></script>
+</body>
+</html>
